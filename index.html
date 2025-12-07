@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>HABIBULLAH — Digital Marketer & Shopify Expert</title>
+
+<!-- Meta Tags for SEO & Social Sharing -->
+<meta name="description" content="Habibullah - Professional Digital Marketer & Shopify Expert. I build high-converting Shopify stores and run data-driven ad campaigns that scale revenue quickly.">
+<meta name="keywords" content="Shopify Expert, Digital Marketer, Facebook Ads, Google Ads, E-commerce, Pakistan, Freelancer">
+<meta property="og:title" content="HABIBULLAH — Digital Marketer & Shopify Expert & Frontend Developer">
+<meta property="og:description" content="Professional Digital Marketer & Shopify Expert building high-converting Shopify stores and data-driven ad campaigns.">
+<meta property="og:type" content="website">
+<meta name="author" content="Habibullah">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* ------------------ THEME COLORS ------------------ */
+:root{
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #64748b;
+  --accent: #ff5e57;
+  --accent-2:#7c5cff;
+  --glass: rgba(255,255,255,0.6);
+  --nav-bg: rgba(255,255,255,0.7);
+  --btn-hover: rgba(0,0,0,0.06);
+  --shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+[data-theme="dark"]{
+  --bg: #090d18;
+  --card: #0f1624;
+  --text: #e8eef8;
+  --muted: #9badcf;
+  --glass: rgba(255,255,255,0.04);
+  --nav-bg: rgba(20,25,35,0.75);
+  --btn-hover: rgba(255,255,255,0.08);
+  --shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ------------------ BASE ------------------ */
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family: 'Inter', sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:background .3s,color .3s;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a{text-decoration:none;color:inherit}
+p.muted{color:var(--muted); margin-top: 8px;}
+
+/* ------------------ ANIMATIONS ------------------ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blink{50%{opacity:0}}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+section {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.card {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+/* ------------------ NAVBAR ------------------ */
+nav{
+  position:sticky;top:12px;z-index:999;
+  background:var(--nav-bg);
+  padding:10px 18px;
+  border-radius:14px;
+  backdrop-filter:blur(10px);
+  max-width:1100px;margin:20px auto;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:all .3s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  animation: fadeInUp 0.4s ease-out;
+}
+
+nav:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+
+.brand{display:flex;align-items:center;gap:12px; transition: all 0.3s;}
+.brand:hover {
+  transform: translateX(3px);
+}
+.brand img{
+  width:42px;height:42px;border-radius:50%;object-fit:cover;
+  border: 2px solid var(--accent);
+  transition: all 0.3s;
+}
+.brand img:hover {
+  transform: rotate(5deg) scale(1.05);
+  box-shadow: 0 4px 12px rgba(255, 94, 87, 0.3);
+}
+
+.nav-links{display:flex;gap:15px;align-items:center}
+.nav-links a{
+  font-weight:600;
+  font-size: 15px;
+  padding:8px 12px;
+  border-radius:8px;
+  background:var(--glass);
+  color:var(--text);
+  border:1px solid rgba(0,0,0,0.05);
+  transition:all .3s;
+  position: relative;
+  overflow: hidden;
+}
+.nav-links a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+.nav-links a:hover::before {
+  left: 100%;
+}
+[data-theme="dark"] .nav-links a{
+  border:1px solid rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.05);
+}
+.nav-links a:hover{
+  background:var(--accent);
+  color: white;
+  transform:translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 12px rgba(255, 94, 87, 0.3);
+}
+
+/* HAMBURGER */
+.menu-btn{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--glass);
+  transition: all 0.3s;
+}
+.menu-btn:hover {
+  background: var(--accent);
+  transform: scale(1.1);
+}
+.menu-btn:hover span {
+  background: white;
+}
+.menu-btn span{
+  width:26px;height:3px;background:var(--text);border-radius:4px;
+  transition:.3s;
+}
+.menu-btn.active span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.menu-btn.active span:nth-child(2) {
+  opacity: 0;
+}
+.menu-btn.active span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+@media(max-width:880px){
+  .nav-links{
+    position:fixed;
+    right:20px;top:85px;
+    background:var(--nav-bg);
+    padding:20px;
+    flex-direction:column;
+    width:200px;
+    border-radius:12px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+    display:none;
+    z-index: 1000;
+    transform: translateY(-10px);
+    opacity: 0;
+    transition: all 0.3s;
+  }
+  .nav-links.show {
+    display:flex;
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .menu-btn{display:flex;}
+}
+
+/* ------------------ HERO ------------------ */
+.container{max-width:1100px;margin:0 auto;padding:20px;}
+.hero{
+  background:var(--card);
+  padding:40px;
+  border-radius:18px;
+  display:flex;justify-content:space-between;gap:30px;
+  box-shadow: var(--shadow);
+  flex-wrap:wrap;
+  align-items: center;
+  margin-top: 20px;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, transparent, rgba(124, 92, 255, 0.03), transparent);
+  z-index: 0;
+}
+.hero:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+.hero-content {
+  flex: 1;
+  min-width: 300px;
+  position: relative;
+  z-index: 1;
+}
+h1{margin:0;font-size:42px;font-weight:800; line-height: 1.2;}
+.cursor{
+  width:12px;background:var(--accent);height:26px;
+  display:inline-block;animation:blink 1s infinite;margin-left:6px;border-radius:6px;
+}
+
+.hero-description {
+  font-size: 18px;
+  color: var(--muted);
+  margin-top: 15px;
+  margin-bottom: 25px;
+  max-width: 600px;
+  line-height: 1.6;
+  transition: all 0.3s;
+}
+.hero-description:hover {
+  color: var(--text);
+  transform: translateX(5px);
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hero-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.7s;
+  z-index: -1;
+}
+
+.hero-btn:hover::before {
+  left: 100%;
+}
+
+/* FIXED: Icon hover effects */
+.hero-btn .btn-icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.3s;
+}
+
+.hero-btn:hover .btn-icon-wrapper {
+  transform: translateX(3px);
+}
+
+.hero-btn .btn-icon-wrapper i {
+  font-size: 18px;
+  transition: transform 0.3s;
+}
+
+.hero-btn:hover .btn-icon-wrapper i {
+  transform: scale(1.1);
+}
+
+.whatsapp-btn {
+  background: #25D366;
+  color: white;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
+}
+
+.email-btn {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 94, 87, 0.2);
+}
+
+.hero-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.whatsapp-btn:hover {
+  background: #1da851;
+  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+}
+
+.email-btn:hover {
+  background: #ff3d36;
+  box-shadow: 0 10px 25px rgba(255, 94, 87, 0.35);
+}
+
+.profile-wrap{
+  width:300px;height:300px;border-radius:50%;
+  overflow:hidden;
+  border:6px solid rgba(255,255,255,0.08);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: all 0.5s;
+  position: relative;
+  z-index: 1;
+}
+.profile-wrap:hover {
+  transform: scale(1.05) rotate(2deg);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  border-color: var(--accent);
+}
+.profile-wrap:hover img {
+  transform: scale(1.1);
+}
+.profile-wrap img{
+  width:100%;height:100%;object-fit:cover; 
+  transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@media(max-width: 768px) {
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 30px 20px;
+  }
+  
+  .hero-content {
+    min-width: 100%;
+  }
+  
+  .hero-buttons {
+    justify-content: center;
+  }
+  
+  .profile-wrap {
+    width: 250px;
+    height: 250px;
+  }
+  
+  h1 {
+    font-size: 36px;
+  }
+}
+
+/* ------------------ CARDS ------------------ */
+.card{
+  background:var(--card);
+  padding:25px;border-radius:12px;
+  box-shadow:0 5px 18px rgba(0,0,0,0.06);
+  transition:all .4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid rgba(0,0,0,0.03);
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 0;
+  background: var(--accent);
+  transition: height 0.4s ease;
+}
+.card:hover::before {
+  height: 100%;
+}
+[data-theme="dark"] .card {
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.card:hover{
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 15px 30px rgba(0,0,0,0.15);
+}
+
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:880px){.cards{grid-template-columns:1fr}}
+
+/* ------------------ PROJECT IMG ------------------ */
+.project-img{
+  width:100%;border-radius:10px;margin-bottom:12px;
+  height:200px;object-fit:cover;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.project-img::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.2);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.project-img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+.project-img:hover::after {
+  opacity: 1;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: var(--accent-2);
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.4s;
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+.project-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s;
+}
+.project-link:hover::before {
+  left: 100%;
+}
+.project-link:hover {
+  background: var(--accent);
+  transform: translateY(-3px) translateX(5px);
+  box-shadow: 0 8px 15px rgba(255, 94, 87, 0.3);
+}
+
+/* FIXED: Project link icon hover */
+.project-link .link-icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.3s;
+}
+
+.project-link:hover .link-icon-wrapper {
+  transform: translateX(4px);
+}
+
+.project-link .link-icon-wrapper i {
+  transition: transform 0.3s;
+}
+
+.project-link:hover .link-icon-wrapper i {
+  transform: rotate(-10deg);
+}
+
+/* ------------------ TIMELINE ------------------ */
+.timeline-line{
+  position:absolute;left:8px;top:0;width:4px;height:100%;
+  background:var(--accent-2);
+  opacity:0.7;border-radius:6px;
+  transition: all 0.3s;
+}
+.timeline-dot{
+  position:absolute;left:-1px;top:4px;
+  width:14px;height:14px;background:var(--accent);
+  border-radius:50%;border:3px solid var(--card);
+  transition: all 0.3s;
+  z-index: 2;
+}
+.timeline-dot:hover {
+  transform: scale(1.5);
+  box-shadow: 0 0 10px rgba(255, 94, 87, 0.5);
+  animation: pulse 1s infinite;
+}
+
+/* ------------------ FAB ------------------ */
+.fab{
+  position:fixed;right:20px;bottom:22px;
+  width:62px;height:62px;border-radius:50%;
+  background:#25D366;color:white;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 30px rgba(18,140,126,0.28);
+  z-index: 100;
+  font-size: 28px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.fab:hover {
+  transform: scale(1.15) rotate(10deg);
+  box-shadow:0 20px 40px rgba(18,140,126,0.4);
+  animation: pulse 1.5s infinite;
+}
+
+/* ------------------ THEME TOGGLE ------------------ */
+.theme-toggle{
+  padding:8px;background:var(--glass);
+  border-radius:10px;cursor:pointer;
+  border:1px solid rgba(0,0,0,0.05);
+  transition: all 0.4s;
+  font-size: 18px;
+}
+[data-theme="dark"] .theme-toggle{
+  border:1px solid rgba(255,255,255,0.1);
+}
+.theme-toggle:hover {
+  background: var(--accent);
+  color: white;
+  transform: rotate(15deg) scale(1.1);
+  box-shadow: 0 4px 12px rgba(255, 94, 87, 0.3);
+}
+
+/* ------------------ SECTION STYLES ------------------ */
+section {
+  margin-top: 40px;
+}
+
+section h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  position: relative;
+  display: inline-block;
+  transition: all 0.3s;
+}
+
+section h2:hover {
+  transform: translateX(5px);
+  color: var(--accent);
+}
+
+section h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 60px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+section h2:hover::after {
+  width: 100px;
+}
+
+/* ------------------ SKILLS SECTION ------------------ */
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.skill-tag {
+  padding: 8px 16px;
+  background: rgba(124, 92, 255, 0.1);
+  color: var(--accent-2);
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-tag::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(124, 92, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.skill-tag:hover::before {
+  left: 100%;
+}
+
+.skill-tag:hover {
+  transform: translateY(-5px) scale(1.05);
+  background: rgba(124, 92, 255, 0.2);
+  box-shadow: 0 5px 15px rgba(124, 92, 255, 0.2);
+}
+
+.skill-tag.accent {
+  background: rgba(255, 94, 87, 0.1);
+  color: var(--accent);
+}
+
+.skill-tag.accent:hover {
+  background: rgba(255, 94, 87, 0.2);
+  box-shadow: 0 5px 15px rgba(255, 94, 87, 0.2);
+}
+
+/* ------------------ TESTIMONIALS ------------------ */
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  transition: all 0.3s;
+}
+
+.testimonial-author:hover {
+  transform: translateX(5px);
+}
+
+.author-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  margin-right: 15px;
+  transition: all 0.3s;
+}
+
+.testimonial-author:hover .author-avatar {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 5px 15px rgba(255, 94, 87, 0.3);
+}
+
+.author-avatar.accent-2 {
+  background: var(--accent-2);
+}
+
+.testimonial-author:hover .author-avatar.accent-2 {
+  box-shadow: 0 5px 15px rgba(124, 92, 255, 0.3);
+}
+
+.author-info h4 {
+  margin: 0;
+  transition: all 0.3s;
+}
+
+.testimonial-author:hover .author-info h4 {
+  color: var(--accent);
+}
+
+.author-info p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.testimonial-text {
+  font-style: italic;
+  color: var(--text);
+  border-left: 3px solid var(--accent);
+  padding-left: 15px;
+  transition: all 0.3s;
+}
+
+.testimonial-text:hover {
+  border-left-width: 6px;
+  padding-left: 18px;
+  transform: translateX(3px);
+}
+
+/* ------------------ CONTACT SECTION ------------------ */
+#contact {
+  text-align: center;
+  padding: 30px 20px;
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 40px;
+  transition: all 0.4s;
+}
+
+#contact:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.contact-info {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 25px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--glass);
+  border-radius: 10px;
+  font-weight: 500;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s;
+  z-index: 1;
+}
+
+.contact-item:hover::before {
+  left: 100%;
+}
+
+.contact-item:hover {
+  transform: translateY(-5px) scale(1.05);
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 8px 20px rgba(255, 94, 87, 0.3);
+}
+
+.contact-item:hover .contact-icon {
+  color: white;
+  transform: scale(1.2);
+}
+
+.contact-icon {
+  font-size: 20px;
+  color: var(--accent);
+  transition: all 0.3s;
+  position: relative;
+  z-index: 2;
+}
+
+.contact-item span {
+  position: relative;
+  z-index: 2;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.social-link {
+  padding: 10px 15px;
+  background: var(--glass);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+}
+
+.social-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s;
+  z-index: 1;
+}
+
+.social-link:hover::before {
+  left: 100%;
+}
+
+.social-link:hover {
+  transform: translateY(-5px) scale(1.05);
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 8px 20px rgba(255, 94, 87, 0.3);
+}
+
+/* FIXED: Social link icon hover */
+.social-link .social-icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.3s;
+  position: relative;
+  z-index: 2;
+}
+
+.social-link:hover .social-icon-wrapper {
+  transform: rotate(5deg);
+}
+
+.social-link .social-icon-wrapper i {
+  transition: transform 0.3s;
+}
+
+.social-link:hover .social-icon-wrapper i {
+  transform: scale(1.1);
+}
+
+.social-link span {
+  position: relative;
+  z-index: 2;
+}
+
+/* ------------------ FOOTER ------------------ */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  font-size: 14px;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  margin-top: 40px;
+  transition: all 0.3s;
+}
+
+footer:hover {
+  color: var(--text);
+  transform: translateY(-3px);
+}
+
+[data-theme="dark"] footer {
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+footer p {
+  transition: all 0.3s;
+}
+
+footer:hover p {
+  transform: translateY(-2px);
+}
+
+/* ------------------ HOVER EFFECTS FOR ALL INTERACTIVE ELEMENTS ------------------ */
+h3 {
+  transition: all 0.3s;
+}
+
+.card:hover h3 {
+  color: var(--accent);
+  transform: translateX(5px);
+}
+
+.card:hover .muted {
+  color: var(--text);
+}
+
+/* Progress bar effect on hover for timeline */
+.timeline-line:hover {
+  background: var(--accent);
+  opacity: 1;
+  transform: scaleX(1.2);
+}
+
+/* Section hover effect */
+section:hover h2 {
+  color: var(--accent);
+}
+
+/* Container hover */
+.container:hover {
+  transform: translateY(-2px);
+}
+
+/* Project Demo Note */
+.project-note {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+  font-style: italic;
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav>
+  <div class="brand">
+    <img src="public/habib.jpg.JPG" 
+         onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=500&q=80'" 
+         alt="Habibullah - Digital Marketer & Shopify Expert">
+    <div>
+      <div style="font-weight:700">HABIBULLAH</div>
+      <div style="font-size:12px;color:var(--muted)">Digital Marketer • Shopify Expert</div>
+    </div>
+  </div>
+
+  <div class="menu-btn" id="menuBtn">
+    <span></span><span></span><span></span>
+  </div>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#services">Services</a>
+    <a href="#skills">Skills</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#projects">Projects</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+    <div class="theme-toggle" id="themeToggle">☀️</div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<div class="container">
+  <div class="hero">
+    <div class="hero-content">
+      <h1><span id="typedName">HABIBULLAH</span><span class="cursor"></span></h1>
+      <p style="color:var(--muted); font-size: 20px; margin-top: 5px;">Digital Marketer & Shopify Expert</p>
+      
+      <p class="hero-description">
+        I build beautiful, fast and high-converting Shopify stores and run data-driven ad campaigns (Facebook / Instagram / Google) that scale revenue quickly.
+      </p>
+      
+      <div class="hero-buttons">
+        <a href="https://wa.me/923232496920" target="_blank" class="hero-btn whatsapp-btn">
+          <span class="btn-icon-wrapper">
+            <i class="fab fa-whatsapp"></i>
+          </span>
+          WhatsApp Chat
+        </a>
+        <a href="mailto:realhabibullah26@gmail.com" class="hero-btn email-btn">
+          <span class="btn-icon-wrapper">
+            <i class="fas fa-envelope"></i>
+          </span>
+          Email Me
+        </a>
+      </div>
+    </div>
+
+    <div class="profile-wrap">
+      <img src="public/habib.jpg.JPG" 
+           onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=500&q=80'" 
+           alt="Habibullah - Digital Marketer & Shopify Expert">
+    </div>
+  </div>
+</div>
+
+<!-- ================= SERVICES ================= -->
+<section id="services" class="container">
+  <h2>Services</h2>
+  <div class="cards" style="margin-top:20px">
+    <div class="card">
+      <h3><i class="fas fa-store" style="color: var(--accent); margin-right: 10px;"></i> Shopify Store Design</h3>
+      <p class="muted">Custom premium Shopify stores optimized for sales, conversion rate optimization (CRO), and user experience.</p>
+    </div>
+    <div class="card">
+      <h3><i class="fab fa-facebook-square" style="color: var(--accent); margin-right: 10px;"></i> Facebook & Instagram Ads</h3>
+      <p class="muted">High-performing ad campaigns with creative testing, audience targeting, and detailed analytics tracking.</p>
+    </div>
+    <div class="card">
+      <h3><i class="fab fa-google" style="color: var(--accent); margin-right: 10px;"></i> Google Ads</h3>
+      <p class="muted">Search + Shopping campaigns for quality traffic, optimized keyword strategies, and conversion tracking.</p>
+    </div>
+    <div class="card">
+      <h3><i class="fas fa-chart-line" style="color: var(--accent); margin-right: 10px;"></i> Branding & Growth</h3>
+      <p class="muted">Funnels, branding & automated sales systems to scale your business efficiently and consistently.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" class="container">
+  <h2>Technologies & Skills</h2>
+  <div class="skills-container">
+    <span class="skill-tag">Shopify</span>
+    <span class="skill-tag">Facebook Ads</span>
+    <span class="skill-tag accent">Google Ads</span>
+    <span class="skill-tag">Instagram Ads</span>
+    <span class="skill-tag">Conversion Optimization</span>
+    <span class="skill-tag accent">Google Analytics</span>
+    <span class="skill-tag">Email Marketing</span>
+    <span class="skill-tag accent">SEO</span>
+    <span class="skill-tag accent">HTML/CSS</span>
+    <span class="skill-tag">Next.js</span>
+    <span class="skill-tag">JavaScript</span>
+    <span class="skill-tag">TypeScript</span>
+    <span class="skill-tag accent">Figma</span>
+  </div>
+</section>
+
+<!-- ================= PORTFOLIO ================= -->
+<section id="portfolio" class="container">
+  <h2>Portfolio</h2>
+  <div class="cards" style="margin-top:20px">
+    <div class="card">
+      <h3>Modern Shopify Store — Fashion Brand</h3>
+      <p class="muted">Complete Shopify setup with custom theme development, product page optimization, and conversion-focused design.</p>
+      <div style="margin-top: 15px;">
+        <span style="background: rgba(124, 92, 255, 0.1); color: var(--accent-2); padding: 5px 12px; border-radius: 20px; font-size: 14px; font-weight: 600;">+45% Conversion Rate</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Marketing Campaign — Tech Product Launch</h3>
+      <p class="muted">Multi-platform ad scaling with targeted audiences, A/B testing, and detailed ROI analytics for a tech startup.</p>
+      <div style="margin-top: 15px;">
+        <span style="background: rgba(255, 94, 87, 0.1); color: var(--accent); padding: 5px 12px; border-radius: 20px; font-size: 14px; font-weight: 600;">3x ROAS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="container">
+  <h2>Projects</h2>
+  <div class="cards" style="margin-top:20px">
+
+    <div class="card">
+      <div class="project-img">
+        <span>Shopify Store Preview</span>
+      </div>
+      <h3>Eco-Friendly Products Store</h3>
+      <p class="muted">Complete Shopify store with CRO, mobile optimization, and integrated email marketing.</p>
+      <a href="#" class="project-link">
+        <span class="link-icon-wrapper">
+          Watch Video Demo <i class="fas fa-play-circle"></i>
+        </span>
+      </a>
+      <span class="project-note">Video walkthrough available upon request</span>
+    </div>
+
+    <div class="card">
+      <div class="project-img">
+        <span>Ad Campaign Dashboard</span>
+      </div>
+      <h3>Fitness Brand Campaign</h3>
+      <p class="muted">Facebook/Instagram ad strategy with creative testing, audience segmentation, and scaling techniques.</p>
+      <a href="#" class="project-link">
+        <span class="link-icon-wrapper">
+          View Case Study <i class="fas fa-external-link-alt"></i>
+        </span>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials" class="container">
+  <h2>Client Testimonials</h2>
+  <div class="cards" style="margin-top:20px">
+    <div class="card">
+      <div class="testimonial-author">
+        <div class="author-avatar">AR</div>
+        <div class="author-info">
+          <h4>Ali Raza</h4>
+          <p>E-commerce Store Owner</p>
+        </div>
+      </div>
+      <p class="testimonial-text">"Habibullah transformed our Shopify store. Our conversions increased by 60% in just 2 months. His attention to detail and technical expertise is outstanding!"</p>
+    </div>
+    
+    <div class="card">
+      <div class="testimonial-author">
+        <div class="author-avatar accent-2">SA</div>
+        <div class="author-info">
+          <h4>Sara Ahmed</h4>
+          <p>Marketing Manager</p>
+        </div>
+      </div>
+      <p class="testimonial-text">"The Facebook ad campaigns Habibullah set up generated 3x ROAS. His data-driven approach and regular reporting gave us complete confidence in our marketing spend."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section id="education" class="container" style="margin-top:40px">
+  <h2>Education & Certification</h2>
+
+  <div style="margin-top:20px; position:relative; padding-left:25px;">
+    <div class="timeline-line"></div>
+
+    <div style="margin-bottom:30px; position:relative;">
+      <div class="timeline-dot"></div>
+
+      <div class="card">
+        <h3>Saylani Mass IT Training (SMIT)</h3>
+        <p class="muted"><strong>Program:</strong> Digital Marketing & Shopify Development</p>
+        <p class="muted"><strong>Year:</strong> 2024 — 2025</p>
+        <p class="muted">
+          Learning advanced e-commerce, Shopify development, paid marketing
+          and digital branding. Hands-on projects with real client stores.
+        </p>
+      </div>
+    </div>
+    
+    <div style="margin-bottom:30px; position:relative;">
+      <div class="timeline-dot"></div>
+      
+      <div class="card">
+        <h3>Frontend Developer Course</h3>
+        <p class="muted"><strong>Issuer:</strong> Governor Initiative GenAI</p>
+        <p class="muted"><strong>Year:</strong> 2024</p>
+        <p class="muted">
+          Comprehensive frontend development training covering HTML5, CSS3, JavaScript, React, 
+          responsive design, and modern web development practices with hands-on projects.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="container">
+  <h2>Contact</h2>
+  <p class="muted" style="font-size: 18px; margin-bottom: 10px;">Let's discuss how we can grow your business together</p>
+  
+  <div class="contact-info">
+    <div class="contact-item">
+      <i class="fas fa-envelope contact-icon"></i>
+      <span>realhabibullah26@gmail.com</span>
+    </div>
+    <div class="contact-item">
+      <i class="fas fa-phone contact-icon"></i>
+      <span>03232496920</span>
+    </div>
+    <div class="contact-item">
+      <i class="fab fa-whatsapp contact-icon"></i>
+      <span>WhatsApp: 03232496920</span>
+    </div>
+  </div>
+  
+  <div style="margin-top: 30px;">
+    <h3 style="margin-bottom: 15px;">Connect with me</h3>
+    <div class="social-links">
+      <a href="https://linkedin.com/in/yourprofile" target="_blank" class="social-link">
+        <span class="social-icon-wrapper">
+          <i class="fab fa-linkedin"></i>
+        </span>
+        <span>LinkedIn</span>
+      </a>
+      <a href="https://github.com/Habibsheikh786" target="_blank" class="social-link">
+        <span class="social-icon-wrapper">
+          <i class="fab fa-github"></i>
+        </span>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 HABIBULLAH. All rights reserved.</p>
+  <p style="font-size: 12px; margin-top: 5px;">Digital Marketer & Shopify Expert | Based in Pakistan</p>
+</footer>
+
+<a class="fab" href="https://wa.me/923232496920" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+/* Typing Animation */
+(function(){
+  const txt = "HABIBULLAH"; 
+  let i = 0;
+  const el = document.getElementById('typedName');
+  function type(){
+    if(i <= txt.length){
+      el.textContent = txt.substring(0, i);
+      i++; 
+      setTimeout(type, 120);
+    }
+  }
+  type();
+})();
+
+/* Theme Toggle */
+(function(){
+  const toggle = document.getElementById("themeToggle");
+  const stored = localStorage.getItem("theme");
+  
+  // Set initial theme
+  if(stored) {
+    document.documentElement.setAttribute("data-theme", stored);
+    toggle.textContent = stored === "dark" ? "🌙" : "☀️";
+  } else {
+    // Default to light theme
+    document.documentElement.setAttribute("data-theme", "light");
+    toggle.textContent = "☀️";
+  }
+
+  toggle.addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme");
+    const next = cur === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+    toggle.textContent = next === "dark" ? "🌙" : "☀️";
+  });
+})();
+
+/* Hamburger Menu */
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("show");
+  menuBtn.classList.toggle("active");
+});
+
+// Close menu when clicking on a link
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove("show");
+    menuBtn.classList.remove("active");
+  });
+});
+
+// Close menu when clicking outside
+document.addEventListener('click', (event) => {
+  const isClickInsideNav = navLinks.contains(event.target) || menuBtn.contains(event.target);
+  
+  if (!isClickInsideNav && navLinks.classList.contains('show')) {
+    navLinks.classList.remove("show");
+    menuBtn.classList.remove("active");
+  }
+});
+
+// Smooth scrolling for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    if(this.getAttribute('href') === '#') return;
+    
+    const targetId = this.getAttribute('href');
+    const targetElement = document.querySelector(targetId);
+    
+    if(targetElement) {
+      e.preventDefault();
+      window.scrollTo({
+        top: targetElement.offsetTop - 80,
+        behavior: 'smooth'
+      });
+    }
+  });
+});
+
+// Add animation on scroll
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, observerOptions);
+
+// Observe all sections and cards
+document.querySelectorAll('section, .card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
